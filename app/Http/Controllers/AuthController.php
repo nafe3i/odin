@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-// use Illuminate\Contracts\Routing\Registrar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
@@ -10,10 +9,9 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    //
-    public function showregister()
+    public function showRegister()
     {
-        return view('auth.registre');
+        return view('auth.register');
     }
 
     public function register(Request $request)
@@ -23,15 +21,18 @@ class AuthController extends Controller
             'email' => 'required|email|max:250|unique:users',
             'password' => 'required|confirmed|min:8'
         ]);
+
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request['password']),
+            'password' => Hash::make($request->password),
             'is_active' => true
         ]);
-        return redirect('/login')->with('success', 'Compte créé avec succès !');
+
+        return redirect()->route('login')->with('success', 'Compte créé avec succès !');
     }
-    public function showlogin()
+
+    public function showLogin()
     {
         return view('auth.login');
     }
@@ -42,15 +43,19 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required'
         ]);
+
         if (Auth::attempt($request->only('email', 'password'))) {
+            // verifier si le compte est actif
             if (!auth()->user()->is_active) {
-                auth()->logout();
+                auth::logout();
                 return back()->withErrors(['account' => 'Votre compte est désactivé. Veuillez contacter l\'administrateur.']);
             }
+
             $request->session()->regenerate();
-            return redirect('/index')->with('success', 'Connexion réussie !');
+            return redirect()->route('dashboard')->with('success', 'Connexion réussie !');
         }
-        return back()->withError(['login' => 'Identifiants incorrects']);
+
+        return back()->withErrors(['login' => 'Identifiants incorrects'])->withInput();
     }
 
     public function logout(Request $request)
@@ -58,12 +63,11 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/login')->with('success', 'Déconnexion réussie !');
+        return redirect()->route('login')->with('success', 'Déconnexion réussie !');
     }
 
-    public function index()
+    public function dashboard()
     {
-        return view('books.index');
-
+        return view('dashboard');
     }
 }

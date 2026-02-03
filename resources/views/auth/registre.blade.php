@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription</title>
+    <title>Connexion - Odin</title>
 </head>
-
 <body>
-    <h2>Inscription</h2>
-    <form action="/registre" method="POST">
-        @csrf
-        <label for="name"><input type="text" id="name" name="name" required>Nom Complete</label><br><br>
-        <label for="email"><input type="email" id="email" name="email" required>Email</label>
-        <label for="password"><input type="password" id="password" name="password" required>password</label>
-        <button type="submit">S'inscrire</button>
-    </form>
-</body>
+    <h1>Connexion</h1>
+    
+    @if(session('success'))
+        <div style="color: green;">{{ session('success') }}</div>
+    @endif
+    
+    @if($errors->any())
+        <div style="color: red;">
+            @foreach($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
 
+    <form action="{{ route('login') }}" method="POST">
+        @csrf
+        <div>
+            <label>Email :</label>
+            <input type="email" name="email" value="{{ old('email') }}" required>
+        </div>
+        <div>
+            <label>Mot de passe :</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit">Se connecter</button>
+    </form>
+    
+    <a href="{{ route('register') }}">Pas de compte ? S'inscrire</a>
+</body>
 </html>

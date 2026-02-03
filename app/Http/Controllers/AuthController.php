@@ -11,12 +11,12 @@ use App\Models\User;
 class AuthController extends Controller
 {
     //
-    public function showregistre()
+    public function showregister()
     {
         return view('auth.registre');
     }
 
-    public function registre(Request $request)
+    public function register(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:250',
@@ -24,11 +24,12 @@ class AuthController extends Controller
             'password' => 'required|confirmed|min:8'
         ]);
         User::create([
-            'name' => $request['name'],
-            'email' => $request['email'],
-            'password' => Hash::make($request['password'])
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request['password']),
+            'is_active' => true
         ]);
-        return redirect('/login');
+        return redirect('/login')->with('success', 'Compte créé avec succès !');
     }
     public function showlogin()
     {
@@ -42,16 +43,22 @@ class AuthController extends Controller
             'password' => 'required'
         ]);
         if (Auth::attempt($request->only('email', 'password'))) {
+            if (!auth()->user()->is_active) {
+                auth()->logout();
+                return back()->withErrors(['account' => 'Votre compte est désactivé. Veuillez contacter l\'administrateur.']);
+            }
             $request->session()->regenerate();
-            return redirect('/index');
+            return redirect('/index')->with('success', 'Connexion réussie !');
         }
-        return back()->withError (['login'=>'Identifiants incorrects']);
+        return back()->withError(['login' => 'Identifiants incorrects']);
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
-        return redirect('/login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect('/login')->with('success', 'Déconnexion réussie !');
     }
 
     public function index()

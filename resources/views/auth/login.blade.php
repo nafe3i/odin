@@ -1,17 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <title>Connexion - Odin</title>
 </head>
+
 <body>
-    <h1>lpgin</h1>
-    <form action="/login" method="POST">
+    <h1>Connexion</h1>
+
+    @if(session('success'))
+        <div style="color: green;">{{ session('success') }}</div>
+    @endif
+
+    @if($errors->has('account'))
+        <div style="color: red; background: #ffe6e6; padding: 10px; border: 1px solid red;">
+            {{ $errors->first('account') }}
+        </div>
+    @endif
+    @if($errors->any())
+        <div style="color: red;">
+            @foreach($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
+    <form action="{{ route('login') }}" method="POST">
         @csrf
-        <input type="email" name="email" id="email" required>
-        <input type="password" name="password" id="password">
-        <button type="submit">Login</button>
+        <div>
+            <label>Email :</label>
+            <input type="email" name="email" value="{{ old('email') }}" required>
+        </div>
+        <div>
+            <label>Mot de passe :</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit">Se connecter</button>
     </form>
+
+    <a href="{{ route('register') }}">Pas de compte ? S'inscrire</a>
 </body>
+
 </html>

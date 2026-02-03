@@ -16,8 +16,8 @@ class CheckAccountStatus
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()&&auth()->user()->is_active == 0) {
-            return redirect('/inactive');
+        if (auth()->user() && !auth()->user()->is_active) {
+            return redirect()->route('login')->withErrors(['account' => 'Votre compte est désactivé. Veuillez contacter l\'administrateur.']);
         }
         return $next($request);
     }

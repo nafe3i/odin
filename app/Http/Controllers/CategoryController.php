@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
+    // public function __construct()
+    // {
+    //     $this->middleware('auth' ,'active');
+    // }
     /**
      * Display a listing of the resource.
      */
@@ -25,7 +29,7 @@ class CategoryController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string'
         ]);
-
+        
 
     }
 

@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\LinkController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Models\Link;
+use App\Models\Categorie;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,3 +21,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth', 'active')->name('dashboard');
 Route::resource('categorie',CategoryController::class)->middleware('auth', 'active');
+Route::resource('links',LinkController::class)->middleware('auth', 'active');
+
+
+

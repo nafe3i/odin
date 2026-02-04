@@ -78,15 +78,19 @@ class CategoryController extends Controller
             'description' => 'nullable|string|max:500'
         ]);
         $categorie->update($request->only(['name', 'description']));
-        dd($request->all(),$categorie);
+        dd($request->all(), $categorie);
         return redirect()->route('categorie.index')->with('success', 'Catégorie modifiée !');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Categorie $categorie)
     {
-        //
+        if ($categorie->user_id !== auth()->id()) {
+            abort(403);
+        }
+        $categorie->delete();
+        return redirect()->back()->with('success', 'Catégorie supprimée !');
     }
 }

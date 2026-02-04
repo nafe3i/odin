@@ -8,11 +8,11 @@ use App\Models\User;
 
 class Link extends Model
 {
-    protected $fillable = ['titre', 'url', 'categorie_id', 'user_id'];
+    protected $fillable = ['titre', 'url', 'categories_id', 'user_id'];
 
     public function categorie()
     {
-        return $this->belongsTo(Categorie::class);
+        return $this->belongsTo(Categorie::class ,'categories_id');
     }
     public function user()
     {

@@ -11,6 +11,8 @@
     <h1>
         Liste des catégories de {{ auth()->user()->name }}
     </h1>
+    <a href="{{ route('links.index') }}">Mes liens</a>
+    <a href="{{ route('links.create') }}">Créer un lien</a>
 
     <p>Nombre total : {{ $category->count() }}</p>
 
@@ -22,6 +24,11 @@
                     - {{ $categorie->description }}
                 @endif
                 <a href="{{ route('categorie.edit', $categorie->id) }}">Modifier</a>
+                <form action="{{ route('categorie.destroy', $categorie->id) }}" method="post" style="display: inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Supprimer</button>
+                </form>
             </li>
         @empty
             <p>Aucune catégorie trouvée</p>

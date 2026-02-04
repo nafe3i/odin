@@ -1,20 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>index</title>
+    <title>Mes Catégories</title>
 </head>
+
 <body>
     <h1>
-        la liste de categorie de user {{ auth()->user()->name }}
+        Liste des catégories de {{ auth()->user()->name }}
     </h1>
-    {{ $category->count() }}
-    @forelse($category as $categor)
-        <li>{{$categor->name}}</li>
-        <li>{{ $categor->user->email }}</li>
-    @empty
-        <p>no category found</p>
-    @endforelse
+
+    <p>Nombre total : {{ $category->count() }}</p>
+
+    <ul>
+        @forelse($category as $categorie)
+            <li>
+                <strong>{{ $categorie->name }}</strong>
+                @if($categorie->description)
+                    - {{ $categorie->description }}
+                @endif
+                <a href="{{ route('categorie.edit', $categorie->id) }}">Modifier</a>
+            </li>
+        @empty
+            <p>Aucune catégorie trouvée</p>
+        @endforelse
+    </ul>
+
+    <a href="{{ route('categorie.create') }}">Créer une nouvelle catégorie</a>
 </body>
+
 </html>

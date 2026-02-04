@@ -23,14 +23,9 @@ class CategoryController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Request $request)
+    public function create()
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string'
-        ]);
-        
-
+        return view('category.create');
     }
 
     /**
@@ -38,7 +33,17 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string|max:500'
+        ]);
+        Categorie::create([
+            'name' => $request->name,
+            'description' => $request->description,
+            'user_id' => auth()->id()
+        ]);
+        return redirect()->route('categorie.index')->with('success', 'Catégorie créée avec succès !');
+
     }
 
     /**
@@ -52,17 +57,29 @@ class CategoryController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Categorie $categorie)
     {
-        //
+        if ($categorie->user_id !== auth()->id()) {
+            abort(403, 'Accès non autorisé');
+        }
+        return view('category.edit', compact('categorie'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Categorie $categorie)
     {
-        //
+        if ($categorie->user_id !== auth()->id()) {
+            abort(403);
+        }
+        $request->validate([
+            'name' => 'string|required|max:255',
+            'description' => 'nullable|string|max:500'
+        ]);
+        $categorie->update($request->only(['name', 'description']));
+        dd($request->all(),$categorie);
+        return redirect()->route('categorie.index')->with('success', 'Catégorie modifiée !');
     }
 
     /**

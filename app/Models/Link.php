@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Categorie;
 use App\Models\User;
+use App\Models\Tag;
 
 class Link extends Model
 {
@@ -12,10 +13,15 @@ class Link extends Model
 
     public function categorie()
     {
-        return $this->belongsTo(Categorie::class ,'categories_id');
+        return $this->belongsTo(Categorie::class, 'categories_id');
     }
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function tag()
+    {
+        return $this->belongsToMany(Tag::class);
     }
 }

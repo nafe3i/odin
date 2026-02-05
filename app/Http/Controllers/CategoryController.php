@@ -78,7 +78,6 @@ class CategoryController extends Controller
             'description' => 'nullable|string|max:500'
         ]);
         $categorie->update($request->only(['name', 'description']));
-        dd($request->all(), $categorie);
         return redirect()->route('categorie.index')->with('success', 'Catégorie modifiée !');
     }
 

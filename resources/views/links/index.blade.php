@@ -63,6 +63,7 @@
                         <p class="text-stone-400 text-sm mb-6 line-clamp-2 italic">
                             {{ $link->description ?? 'Pas de description pour ce lien.' }}
                         </p>
+                        <a href="{{ $link->url }}">{{ $link->url }}</a>
                     </div>
 
                     <div class="flex items-center justify-between pt-6 border-t border-stone-50 mt-auto">

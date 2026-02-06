@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tags;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class TagsController extends Controller
@@ -12,7 +12,8 @@ class TagsController extends Controller
      */
     public function index()
     {
-        //
+        $tags = Tag::where(auth()->user()->id);
+        return view('tags.index', compact('tags'));
     }
 
     /**
@@ -20,10 +21,10 @@ class TagsController extends Controller
      */
     public function create()
     {
-        //
+        
     }
 
-    /**
+    /**+
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
@@ -34,7 +35,7 @@ class TagsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Tags $tags)
+    public function show(Tag $tags)
     {
         //
     }
@@ -42,7 +43,7 @@ class TagsController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Tags $tags)
+    public function edit(Tag $tags)
     {
         //
     }
@@ -50,7 +51,7 @@ class TagsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Tags $tags)
+    public function update(Request $request, Tag $tags)
     {
         //
     }
@@ -58,7 +59,7 @@ class TagsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Tags $tags)
+    public function destroy(Tag $tags)
     {
         //
     }

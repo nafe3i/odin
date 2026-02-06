@@ -56,4 +56,10 @@ class User extends Authenticatable
         return $this->hasMany(Link::class);
     }
 
+    public function tag()
+    {
+        return $this->hasMany(Tag::class);
+
+    }
+
 }
